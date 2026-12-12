@@ -7,9 +7,11 @@ import { GoogleGenAI } from "@google/genai";
 dotenv.config();
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "http://localhost:5173"
+}));
 app.use(express.json({ limit: "8kb" }));
 
 const apiKey = process.env.GEMINI_API_KEY;
@@ -76,6 +78,6 @@ ${message.trim()}
 }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Dr AI backend running at http://localhost:${PORT}`);
 });
